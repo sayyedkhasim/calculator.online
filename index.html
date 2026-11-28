@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>calculator.online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+    <section class="card">
+
+        <div class="header">
+            <div class="brand">calculator.online<span class="slash"></span></div>
+            <div class="seg">
+                <button class="seg-btn active" id="btnBasic">BASIC</button>
+                <button class="seg-btn" id="btnSci">SCIENTIFIC</button>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <button class="chip" id="btnFrac">Fraction: OFF</button>
+            <button class="chip" id="btnHistory">🕘 History</button>
+            <button class="chip" id="btnExchange">💱 Exchange</button>
+        </div>
+
+        <div class="display-wrap">
+            <div class="mem-indicator" id="memIndicator"></div>
+            <div class="display" id="display">0</div>
+            <div class="err-line" id="errLine"></div>
+        </div>
+
+        <div class="view-area">
+
+            <!-- Calculator keys -->
+            <div id="calcView" class="calc-view">
+                <div class="keypad sci hidden" id="sciPad">
+                    <button class="key k-func" data-action="second" id="secondBtn">2nd</button>
+                    <button class="key k-func" data-insert="(">(</button>
+                    <button class="key k-func" data-insert=")">)</button>
+                    <button class="key k-func" data-insert="!">x!</button>
+                    <button class="key k-func" data-insert="^(-1)">1/x</button>
+
+                    <button class="key k-func" data-insert="^2">x²</button>
+                    <button class="key k-func" data-insert="^3">x³</button>
+                    <button class="key k-func" data-op="^">xʸ</button>
+                    <button class="key k-func" data-insert="sqrt(">√</button>
+                    <button class="key k-func" data-insert="cbrt(">∛</button>
+
+                    <button class="key k-func" data-insert="10^(">10ˣ</button>
+                    <button class="key k-func" data-insert="sin(" data-alt="asin(" data-label="sin" data-alt-label="sin⁻¹">sin</button>
+                    <button class="key k-func" data-insert="cos(" data-alt="acos(" data-label="cos" data-alt-label="cos⁻¹">cos</button>
+                    <button class="key k-func" data-insert="tan(" data-alt="atan(" data-label="tan" data-alt-label="tan⁻¹">tan</button>
+                    <button class="key k-func" data-insert="ln(" data-alt="exp(" data-label="ln" data-alt-label="eˣ">ln</button>
+
+                    <button class="key k-func" data-insert="log(" data-alt="10^(" data-label="log" data-alt-label="10ˣ">log</button>
+                    <button class="key k-func" data-insert="exp(" data-alt="ln(" data-label="eˣ" data-alt-label="ln">eˣ</button>
+                    <button class="key k-func" data-insert="sinh(" data-alt="asinh(" data-label="sinh" data-alt-label="sinh⁻¹">sinh</button>
+                    <button class="key k-func" data-insert="cosh(" data-alt="acosh(" data-label="cosh" data-alt-label="cosh⁻¹">cosh</button>
+                    <button class="key k-func" data-insert="tanh(" data-alt="atanh(" data-label="tanh" data-alt-label="tanh⁻¹">tanh</button>
+
+                    <button class="key k-func" data-insert="pi">π</button>
+                    <button class="key k-func" data-insert="e">e</button>
+                    <button class="key k-func" data-insert="E">EE</button>
+                    <button class="key k-func" data-action="rand">Rand</button>
+                    <button class="key k-func" data-action="rad" id="angleBtn">Rad</button>
+                </div>
+
+                <div class="keypad basic">
+                    <button class="key k-mem" data-action="mc">mc</button>
+                    <button class="key k-mem" data-action="mplus">m+</button>
+                    <button class="key k-mem" data-action="mminus">m−</button>
+                    <button class="key k-mem" data-action="mr">mr</button>
+
+                    <button class="key k-clear" data-action="ac">AC</button>
+                    <button class="key k-del" data-action="back">⌫</button>
+                    <button class="key k-op" data-insert="%">%</button>
+                    <button class="key k-op" data-op="/">÷</button>
+
+                    <button class="key k-num" data-insert="7">7</button>
+                    <button class="key k-num" data-insert="8">8</button>
+                    <button class="key k-num" data-insert="9">9</button>
+                    <button class="key k-op" data-op="*">×</button>
+
+                    <button class="key k-num" data-insert="4">4</button>
+                    <button class="key k-num" data-insert="5">5</button>
+                    <button class="key k-num" data-insert="6">6</button>
+                    <button class="key k-op" data-op="-">−</button>
+
+                    <button class="key k-num" data-insert="1">1</button>
+                    <button class="key k-num" data-insert="2">2</button>
+                    <button class="key k-num" data-insert="3">3</button>
+                    <button class="key k-op" data-op="+">+</button>
+
+                    <button class="key k-num" data-action="sign">±</button>
+                    <button class="key k-num" data-insert="00">00</button>
+                    <button class="key k-num" data-insert="0">0</button>
+                    <button class="key k-num" data-insert=".">.</button>
+
+                    <button class="key k-eq span-4" data-action="equals">=</button>
+                </div>
+            </div>
+
+            <!-- History -->
+            <div id="historyView" class="panel">
+                <div class="history-list" id="historyList"></div>
+                <div class="panel-buttons">
+                    <button class="btn" id="historyBack">← Back</button>
+                    <button class="btn btn-danger" id="clearHistoryBtn">Clear history</button>
+                </div>
+            </div>
+
+            <!-- Exchange -->
+            <div id="exchangeView" class="panel">
+                <div class="fx-status" id="fxStatus">Loading live rates…</div>
+
+                <div class="exch-row">
+                    <label for="fxAmount">Amount</label>
+                    <input type="number" id="fxAmount" value="1" min="0" step="any">
+                </div>
+
+                <div class="fx-selects">
+                    <div class="exch-row">
+                        <label for="fxFrom">From (country)</label>
+                        <select id="fxFrom" size="1"></select>
+                    </div>
+                    <button class="fx-swap" id="fxSwap" title="Swap countries">⇅</button>
+                    <div class="exch-row">
+                        <label for="fxTo">To (country)</label>
+                        <select id="fxTo" size="1"></select>
+                    </div>
+                </div>
+
+                <div class="fx-result">
+                    <div class="fx-amount" id="fxResult">—</div>
+                    <div class="fx-rate" id="fxRate"></div>
+                    <div class="fx-change" id="fxChange"></div>
+                </div>
+
+                <div class="fx-meta">
+                    <span id="fxUpdated"></span>
+                    <button id="fxRefresh">⟳ Refresh</button>
+                </div>
+
+                <div class="panel-buttons">
+                    <button class="btn" id="exchangeBack">← Back</button>
+                    <button class="btn btn-primary" id="useDisplayBtn">Use calculator value</button>
+                </div>
+
+                <p class="note">
+                    developed by sayyed khasim
+                </p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
